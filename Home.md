@@ -8,7 +8,7 @@ CCIP has the following salient features:
 
 * Provides both static and dynamic information about the container.   Containers which support CCIP must allow interrogation of CCIP static parameters *before* they are instantiated, and also provide a dynamic CCIP protocol endpoint (port 1004)
 * Has system-defined service characteristics which are clearly identified and cannot be repurposed.
-* Has key-value service characteristics which need be agreed upon only by the service producer and consumer.  In other words.
+* Has key-value service characteristics which need be agreed upon only by the service producer and consumer. 
 * Optionally supports updating of dynamic characteristics.
 * Allows permission interrogation to determine whether operations are permitted.
 
