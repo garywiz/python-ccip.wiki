@@ -14,6 +14,18 @@ CCIP has the following salient features:
 
 This specification defines only the JSON format which is used to interact with CCIP providers.  The method by which capabilities are defined within the container is an implementation details which is outside the scope of this specification.
 
+## Container Configuration Model
+
+The remainder of the specification adheres to the following configuration model:
+
+1.  A container's definition, it's requirements, and configuration operations (hereafter simply called "configuration") are completely self-contained within the container's pre-launch image.
+2.  The configuration is a complete, unambiguous description of what the container provides, what it needs, and how it functions.  No further documentation or information should be necessary in order for a competent operations staff or automated tool to completely launch the container into production. 
+3.  A container's configuration is stored within the container in a vendor-independent way, and function identically regardless of the packaging, controlling interface, or platform.
+4.  Management of the configuration is entirely implemented within the container and its pre-launch image, and so long as it adheres to this protocol, the details of implementation are outside the scope of this specification.
+5.  The configuration may be dynamic, both available for access and optional modification during its lifetime using an exposed CCIP endpoint published by the container.
+6.  The management platform must support *only* three functions: "pre-launch transient instantiation with arguments", "full instantiation with arguments", and "exposed port configuration".  CCIP does not impose any other requirements.
+7.  The method by which the management platform functions are triggered may be platform or vendor dependent and is outside the scope of this specification, but should not alter or impose constraints on the container's use of this protocol.
+
 ## CCIP Requests
 
 CCIP requests, either static or dynamic, are made using a *CCIP operator* and return a *CCIP response* which conform to the [JSON RPC 2.0 specification](http://www.jsonrpc.org/specification).
